@@ -1,4 +1,4 @@
-# Lesson 9: Security
+# Lesson 9: Automated Testing
 
 You need to know how to write tests.  In most shops, no provided test means no merge approval for your PR.  In some shops (test driven development), many tests are written first, based on the design spec, and the app code is written to pass the test.  In all shops, the tests you write for your own code will be augmented with tests others write to the spec -- because the code author misses stuff.  Tests should cover edge and failure cases.  Tests should include security tests for authorization and authentication.  Tests should have comprehensive coverarage: Every line of code you write should be exercised by the test suite.
 
