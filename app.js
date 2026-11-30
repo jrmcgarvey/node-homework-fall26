@@ -42,11 +42,11 @@ const prisma = require("./db/prisma");
 // const authMiddleware = require("./middleware/auth");
 const jwtMiddleware = require("./middleware/jwtMiddleware");
 const taskRouter = require("./routes/taskRoutes");
-const anaRouter = require("./routes/analyticsRoutes");
+// const anaRouter = require("./routes/analyticsRoutes");
 
 // app.use("/api/tasks", authMiddleware, taskRouter);
 app.use("/api/tasks", jwtMiddleware, taskRouter);
-app.use("/api/analytics", anaRouter);
+// app.use("/api/analytics", anaRouter);
 const userRouter = require("./routes/userRoutes");
 const notFound = require("./middleware/not-found");
 const errorHandler = require("./middleware/error-handler");

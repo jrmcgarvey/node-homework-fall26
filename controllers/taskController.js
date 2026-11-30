@@ -2,6 +2,12 @@ const { taskSchema, patchTaskSchema } = require("../validation/taskSchema");
 const prisma = require("../db/prisma");
 
 const create = async (req, res) => {
+  const totalTasks = await prisma.task.count({
+    where: { userId: req.user.id }
+  });
+  if (totalTasks >= parseInt(process.env.MAX_TASKS)) {
+    return res.status(400).json({ message: "Maximum tasks exceeded."});
+  }
   const { error, value } = taskSchema.validate(req.body, {
     abortEarly: false,
   });
@@ -183,6 +189,12 @@ const bulkCreate = async (req, res, next) => {
     return res.status(400).json({
       error: "Invalid request data. Expected an array of tasks.",
     });
+  }
+    const totalTasks = await prisma.task.count({
+    where: { userId: req.user.id }
+  });
+  if (totalTasks + tasks.length > parseInt(process.env.MAX_TASKS)) {
+    return res.status(400).json({ message: "Maximum tasks exceeded."});
   }
 
   // Validate all tasks before insertion
