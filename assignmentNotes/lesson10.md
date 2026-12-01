@@ -1,6 +1,6 @@
 # Lesson 10: Deployment to the Cloud
 
-No one except you can access your back end when you run it on your laptop.  Your laptop does not have a public IP address or DNS name.  You must deploy it to a machine that has both, and furthermore, as it will be running on the Internet, your app must use HTTPS, so it will need an SSL certificate.
+No one except you can access your app when you run it on your laptop.  Your laptop does not have a public IP address or DNS name.  You must deploy your app to a machine that has both, and furthermore, as it will be running on the Internet, your app must use HTTPS, so it will need an SSL certificate.
 
 ## What an Internet Deployment Needs
 
@@ -32,13 +32,13 @@ The way the Captcha works is this: The front end has a little control provided b
 
 ## You need a cloud resident database
 
-Your app can connect to a database in a cloud while running locally.  Connection is made outbound, and the database will use a public IP address and DNS name.  However, an app in the cloud can't connect to your local database.  We use neon.com.  This is Postgres, so no code changes to your app are necessary.
+Your app can connect to a database in a cloud while running locally.  Connection is made outbound, and the database will use a public IP address and DNS name.  However, an app in the cloud can't connect to your local database.  You will set up a neon.com account.  As neon.com provides ordinary Postgres, no code changes to your app are necessary.
 
 ## Deploying to Render
 
 You deploy to Render by creating a service and pointing at your Github repository.  Render loads your code from Github.  You also configure your Render service with a build command, a start command, and your environment variables, because the .env file is not in Github.
 
-Render logs results as you app is deployed.  If the deployment fails, look at the log.   (Are there production dependencies that are in your package.json as dev dependencies? Did you set up the environment variables correctly?) 
+Render logs results as your app is deployed.  If the deployment fails, look at the log.   (Are there production dependencies that are in your package.json as dev dependencies? Did you set up the environment variables correctly?) 
 
 Render also logs whatever your app writes to the console.  If your deployed app is not working correctly, the log may give insight on the reason for the problem.
 
@@ -48,11 +48,11 @@ Once your deploy has succeeded, Render will display the URL for the service.  Yo
 
 The front end is provided for you.  It is similar to the project you built for React, but more basic in appearance.  Conceivably you could plug in your own front end, but we don't want you to do that.  To do so would lead to your spending a lot of time on the front end when you need to be learning Node.
 
-You can run the front end to test the functions of your app, configuring it to point first to your local back end, and then to the one deployed on Render.
+You can run the sample front end to test the functions of your app, configuring it to point first to your local back end, and then to the one deployed on Render.
 
 ## Advanced topics: Third Party Cookies and Cross Origin Resource Sharing (CORS)
 
-Suppose you have a front end that you want to deploy to the cloud, and suppose it will communicate with your back end.  The front end might be served up from `https://x.y.z`, and the back end might reside at `https://a.b.c`.  Well, it probably won't work.  When the back end sets the cookie, most browsers will not store it, because it is a third party cookie, and these are not allowed by most browsers any more.  So, what to do?
+Suppose you have a front end that you want to deploy to the cloud, and suppose it will communicate with your back end.  The front end might be served up from `https://x.y.z`, and the back end might reside at `https://a.b.c`.  Well, it probably won't work.  When the back end sets the cookie, most browsers will not store it because it is a third party cookie, and these are not allowed by most browsers any more.  So, what to do?
 
 **Method 1:** You set up a proxy.  The browser connects to the proxy, and the proxy connects to the back end.  The proxy appears to the browser as if it were at `https://x.y.z`, that is, the same as the origin of the front end.  When you run the sample front end on your laptop, it is using the Vite proxy for exactly this purpose.  However, you can't deploy the Vite proxy to a cloud provider like Vercel.  Instead, you would use the proxy that Vercel provides.
 
